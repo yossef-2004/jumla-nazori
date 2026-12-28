@@ -9,9 +9,11 @@ import { formatPrice, priceLabel } from "@/lib/format";
 import { useCart } from "./CartProvider";
 import { CartIcon, PhoneIcon, WhatsAppIcon } from "./Icons";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 export default function ProductView({ product }: { product: Product }) {
   const { add } = useCart();
+  const router = useRouter();
   const [active, setActive] = useState(0);
   const [variant, setVariant] = useState(product.variants?.[0]?.key);
   const [qty, setQty] = useState(1);
@@ -26,6 +28,14 @@ export default function ProductView({ product }: { product: Product }) {
 
   return (
     <div className="grid gap-8 lg:grid-cols-2">
+      <div className="lg:col-span-2">
+        <button
+          onClick={() => router.back()}
+          className="mb-4 flex items-center gap-2 text-sm font-bold text-slate-500 hover:text-brand-600"
+        >
+          <span aria-hidden="true">←</span> عودة
+        </button>
+      </div>
       <div>
         <div className="relative aspect-[3/4] overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
           <Image

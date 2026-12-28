@@ -5,6 +5,7 @@ import { type CategoryId, type Product } from "@/data/products";
 import { normalizeAr } from "@/lib/format";
 import ProductCard from "./ProductCard";
 import { SearchIcon } from "./Icons";
+import { useRouter } from "next/navigation";
 
 type Category = { id: CategoryId; name: string; blurb: string; image: string };
 type Filter = "all" | "iphone" | CategoryId;
@@ -21,6 +22,7 @@ export default function ProductsExplorer({
   initialCategory: string;
   initialQuery: string;
 }) {
+  const router = useRouter();
   const iphoneCount = products.filter((p) => p.iphone).length;
   const validIds = ["all", "iphone", ...categories.map((c) => c.id)];
   const [filter, setFilter] = useState<Filter>(
@@ -73,6 +75,12 @@ export default function ProductsExplorer({
 
   return (
     <div>
+      <button
+        onClick={() => router.back()}
+        className="mb-4 flex items-center gap-2 text-sm font-bold text-slate-500 hover:text-brand-600"
+      >
+        ← العودة
+      </button>
       <div className="rounded-2xl border border-slate-200 bg-white p-3 shadow-sm sm:p-4">
         <div className="flex flex-col gap-3 sm:flex-row">
           <div className="relative flex-1">
